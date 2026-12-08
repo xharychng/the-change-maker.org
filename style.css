@@ -368,3 +368,7 @@ html.modal-open{overflow:hidden}
 @media (max-width:760px){.team{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
 .day h3 .day-date{display:block;font-family:var(--sans);font-size:1rem;font-weight:700;letter-spacing:0;color:var(--brass-soft);margin-top:8px}
 .nine-copy h2{max-width:none;font-size:clamp(2.8rem,5.4vw,5rem)}
+
+/* Chinese text: fall back to good Traditional Chinese fonts (Bodoni/Manrope have no CJK glyphs) */
+:lang(zh){font-family:"Manrope","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+:lang(zh) h2,:lang(zh) .m-name{font-family:var(--serif),"Noto Serif TC","Songti TC","PMingLiU",serif}

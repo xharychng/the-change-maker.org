@@ -341,13 +341,15 @@
     el.hidden = false;
     const left = Math.max(0, new Date(el.dataset.countdown).getTime() - Date.now());
     const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
-    el.innerHTML = "<div><b>" + d + "</b><small>days</small></div><div><b>" + pad(h) + "</b><small>hours</small></div>" +
-      "<div><b>" + pad(m) + "</b><small>minutes</small></div><div><b>" + pad(s) + "</b><small>seconds</small></div>";
+    const L = el.closest('[lang^="zh"]') ? ["天", "時", "分", "秒"] : ["days", "hours", "minutes", "seconds"];
+    el.innerHTML = "<div><b>" + d + "</b><small>" + L[0] + "</small></div><div><b>" + pad(h) + "</b><small>" + L[1] + "</small></div>" +
+      "<div><b>" + pad(m) + "</b><small>" + L[2] + "</small></div><div><b>" + pad(s) + "</b><small>" + L[3] + "</small></div>";
   }
   if (countdowns.length) { const tick = () => countdowns.forEach(render); tick(); setInterval(tick, 1000); }
 
   /* ---------- Registration status: opens → (regular → late) → closed ---------- */
   const fmt = (d) => d.toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "Asia/Taipei" });
+  const fmtZh = (d) => d.toLocaleDateString("zh-TW", { month: "long", day: "numeric", timeZone: "Asia/Taipei" });
   function updateRoles() {
     const now = Date.now();
     document.querySelectorAll("[data-deadline]").forEach((role) => {
@@ -367,6 +369,22 @@
       const setLabel = (html) => { if (label) label.innerHTML = html; };
       status.classList.remove("closed");
       cd && (cd.hidden = false);
+
+      if (role.lang && role.lang.indexOf("zh") === 0) {            // Chinese-language card
+        if (opens && now < opens) {
+          status.textContent = fmtZh(opens) + "開放報名"; setLabel("距離開放報名還有");
+          setCountdown(role.dataset.opens); setBtn(false, fmtZh(opens) + "開放報名");
+        } else if (now >= end) {
+          status.textContent = "報名已截止"; status.classList.add("closed");
+          setLabel(""); setCountdown(""); setBtn(false, "報名已截止");
+        } else if (end === Infinity) {
+          status.textContent = "報名開放中"; setLabel(""); setCountdown(""); setBtn(true);
+        } else {
+          status.textContent = (end - now < 7 * 864e5) ? "即將截止" : "報名開放中";
+          setLabel("距離截止還有"); setCountdown(role.dataset.deadline); setBtn(true);
+        }
+        return;
+      }
 
       if (opens && now < opens) {
         status.textContent = "Opens " + fmt(opens);
@@ -484,6 +502,23 @@
       const role = btn.dataset.form, key = "cm-draft-" + role;
       const frag = document.getElementById("form-" + role).content.cloneNode(true);
       const form = frag.querySelector("form"), done = frag.querySelector(".form-done"), err = frag.querySelector(".form-error");
+      const zh = form.dataset.lang === "zh";
+      const T = zh ? {
+        count: (n, a, b) => "已寫 " + n + " 字 · 建議 " + a + "–" + b + " 字",
+        tooShort: (a) => "至少需要 " + a + " 字。", tooLong: (b) => "請控制在 " + b + " 字以內。",
+        essay: (m) => "標示的回答" + m, tick: "請勾選確認欄後再送出。",
+        email: "請輸入有效的電子郵件地址，例如 name@example.com。", fill: "請填寫標示的欄位後再送出。",
+        offline: "報名系統尚未開放，請稍後再試。", sending: "送出中…", submit: "送出申請",
+        failed: "申請未能送出。請檢查網路連線後再試一次，你填寫的內容都還在。",
+      } : {
+        count: (n, a, b) => n + (n === 1 ? " word" : " words") + " · aim for " + a + "–" + b,
+        tooShort: (a) => "Write at least " + a + " words.", tooLong: (b) => "Keep it to " + b + " words or fewer.",
+        essay: (m) => m.replace(".", "") + " for the highlighted answer.", tick: "Tick the confirmation box to submit.",
+        email: "Enter a valid email address, like name@example.com.", fill: "Fill in the highlighted fields to submit.",
+        offline: "Applications aren't connected yet. Please check back soon.", sending: "Submitting…", submit: "Submit application",
+        failed: "Your application couldn't be sent. Check your connection and try again; your answers are still here.",
+      };
+      const nameEl = form.querySelector('[autocomplete="name"]'), emailEl = form.querySelector('input[type="email"]');
 
       // Restore and keep a draft on this device
       const draft = store.get(key);
@@ -493,15 +528,15 @@
         store.set(key, d);
       });
       // Live word counts for essay questions
-      const countWords = (v) => (v.trim().match(/\S+/g) || []).length;
+      const countWords = (v, chars) => chars ? v.replace(/\s/g, "").length : (v.trim().match(/\S+/g) || []).length;
       const essays = [...form.querySelectorAll("textarea[data-min-words]")];
       const paintCount = (ta) => {
-        const n = countWords(ta.value), min = +ta.dataset.minWords, max = +ta.dataset.maxWords;
+        const n = countWords(ta.value, ta.dataset.count === "chars"), min = +ta.dataset.minWords, max = +ta.dataset.maxWords;
         const out = ta.parentElement.querySelector(".wc");
-        out.textContent = n + (n === 1 ? " word" : " words") + " · aim for " + min + "–" + max;
+        out.textContent = T.count(n, min, max);
         out.classList.toggle("ok", n >= min && n <= max);
         out.classList.toggle("over", n > max);
-        ta.setCustomValidity(n === 0 ? "" : (n < min ? "Write at least " + min + " words." : n > max ? "Keep it to " + max + " words or fewer." : ""));
+        ta.setCustomValidity(n === 0 ? "" : (n < min ? T.tooShort(min) : n > max ? T.tooLong(max) : ""));
       };
       essays.forEach((ta) => { paintCount(ta); ta.addEventListener("input", () => paintCount(ta)); });
       form.addEventListener("input", (e) => { e.target.classList.remove("invalid"); if (e.target.type === "checkbox") e.target.parentElement.classList.remove("invalid"); });
@@ -514,24 +549,24 @@
         if (bad.length) {
           bad.forEach((el) => (el.type === "checkbox" ? el.parentElement : el).classList.add("invalid"));
           const first = bad[0];
-          err.textContent = first.type === "checkbox" ? "Tick the confirmation box to submit."
-            : first.type === "email" && first.value ? "Enter a valid email address, like name@example.com."
-            : first.dataset && first.dataset.minWords && first.value.trim() ? first.validationMessage.replace(".", "") + " for the highlighted answer."
-            : "Fill in the highlighted fields to submit.";
+          err.textContent = first.type === "checkbox" ? T.tick
+            : first.type === "email" && first.value ? T.email
+            : first.dataset && first.dataset.minWords && first.value.trim() ? T.essay(first.validationMessage)
+            : T.fill;
           err.hidden = false; first.focus();
           return;
         }
         const url = window.CM_FORM_ENDPOINT;
-        if (!url) { err.textContent = "Applications aren't connected yet. Please check back soon."; err.hidden = false; return; }
+        if (!url) { err.textContent = T.offline; err.hidden = false; return; }
         const submit = form.querySelector("[type=submit]");
-        submit.disabled = true; submit.textContent = "Submitting…";
+        submit.disabled = true; submit.textContent = T.sending;
         try {
           const res = await fetch(url, { method: "POST", body: new URLSearchParams(new FormData(form)) });
           const data = await res.json().catch(() => ({ ok: res.ok }));
           if (!data.ok) throw new Error(data.error || "Submission failed");
           store.del(key);
-          done.querySelector("[data-name]").textContent = form.elements["Full name"].value.split(" ")[0];
-          done.querySelector("[data-email]").textContent = form.elements["Email"].value;
+          done.querySelector("[data-name]").textContent = zh ? nameEl.value.trim() : nameEl.value.trim().split(" ")[0];
+          done.querySelector("[data-email]").textContent = emailEl.value;
           form.hidden = true; done.hidden = false; scroller.scrollTop = 0;
           if (motion) {
             const path = done.querySelector(".check path"), circ = done.querySelector(".check circle");
@@ -542,9 +577,9 @@
           }
           done.querySelector("[data-close]").focus();
         } catch (ex) {
-          err.textContent = "Your application couldn't be sent. Check your connection and try again; your answers are still here.";
+          err.textContent = T.failed;
           err.hidden = false;
-          submit.disabled = false; submit.textContent = "Submit application";
+          submit.disabled = false; submit.textContent = T.submit;
         }
       });
       openModal(frag, btn);

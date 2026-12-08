@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.gsap){var c=document.querySelector(".curtain");if(c){c.style.transition="transform .8s";c.style.transform="translateY(-101%)";}}},2500);</script>
 
 </head>
@@ -39,9 +39,10 @@
       <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
       <div class="wrap">
         <h1 class="hero-sub" data-split>Join CMMUN</h1>
-        <p class="lead">There are three ways to take part. Check who can apply and when each form is open, then fill in that position's form.</p>
+        <p class="lead">There are four applications: English committee chairs, Chinese committee chairs, delegates and staff. Check who can apply and when each form opens, then fill in that form.</p>
         <div class="actions">
-          <a class="btn btn-ghost" href="#chairs">Chairs</a>
+          <a class="btn btn-ghost" href="#chairs">English chairs</a>
+          <a class="btn btn-ghost" href="#chairs-zh" lang="zh-Hant">中文主席</a>
           <a class="btn btn-ghost" href="#delegates">Delegates</a>
           <a class="btn btn-ghost" href="#staff">Staff</a>
         </div>
@@ -58,13 +59,13 @@
           - Each position's form opens in a pop-up. Answers go to the "CM MUN Applications" Google Sheet.
         -->
 
-        <!-- ===== CHAIRS ===== -->
+        <!-- ===== ENGLISH COMMITTEE CHAIRS ===== -->
         <article class="role spot" id="chairs" data-deadline="2026-12-13T23:59:00+08:00">
           <span class="big-num" aria-hidden="true">I</span>
           <div>
             <span class="status">Applications open</span>
-            <h2>Chairs</h2>
-            <p class="muted">Join a committee's four-person chair team as a co-chair or assistant chair: moderate debate, help write the chair report and background guide, and judge delegates.</p>
+            <h2>English Committee Chairs</h2>
+            <p class="muted">Join an English committee's four-person chair team as a co-chair or assistant chair: moderate debate, help write the chair report and background guide, and judge delegates.</p>
             <p class="deadline">Deadline: <strong>December 13, 2026, 11:59 pm</strong></p>
             <p class="deadline phase-label"></p>
             <div class="countdown" data-countdown="2026-12-13T23:59:00+08:00"></div>
@@ -74,7 +75,7 @@
             <ul>
               <li>Junior high school students and above</li>
               <li>Experience as an MUN delegate; chairing experience helps but isn't required</li>
-              <li>We need chairs for both the Chinese and the English committees</li>
+              <li>For the English committees (beginner and advanced). Want to chair the Chinese committee? Use the <a href="#chairs-zh" lang="zh-Hant">中文委員會主席</a> application instead.</li>
             </ul>
             <h3>What to prepare</h3>
             <ul>
@@ -83,13 +84,54 @@
               <li>Two short essays: a challenge you'd face as a chair (100–150 words) and how far diplomacy has succeeded this century (200–250 words)</li>
               <li>Shortlisted applicants receive an email with interview details after the deadline</li>
             </ul>
-            <button class="btn btn-solid apply" type="button" data-form="chair" aria-haspopup="dialog">Apply as a chair</button>
+            <h3>What chairs receive</h3>
+            <ul>
+              <li>A chair honorarium of NT$5,500–8,000</li>
+              <li>Free accommodation and transport</li>
+              <li>Free meals on both days, plus the networking banquet</li>
+            </ul>
+            <button class="btn btn-solid apply" type="button" data-form="chair" aria-haspopup="dialog">Apply as an English chair</button>
+          </div>
+        </article>
+
+        <!-- ===== CHINESE COMMITTEE CHAIRS (all text in Chinese) ===== -->
+        <article class="role spot" id="chairs-zh" lang="zh-Hant" data-deadline="2026-12-13T23:59:00+08:00">
+          <span class="big-num" aria-hidden="true">II</span>
+          <div>
+            <span class="status">報名開放中</span>
+            <h2>中文委員會主席</h2>
+            <p class="muted">加入中文委員會的四人主席團，擔任共同主席或助理主席：主持議事流程、協助撰寫主席報告與背景指南，並評選代表的表現。</p>
+            <p class="deadline">截止時間：<strong>2026 年 12 月 13 日 晚上 11:59</strong></p>
+            <p class="deadline phase-label"></p>
+            <div class="countdown" data-countdown="2026-12-13T23:59:00+08:00"></div>
+          </div>
+          <div>
+            <h3>申請資格</h3>
+            <ul>
+              <li>國中以上學生</li>
+              <li>曾以代表身分參加模擬聯合國會議；有主席經驗更好，但不是必要條件</li>
+              <li>能以中文主持議事、撰寫主席報告。想擔任英文委員會主席，請改填上方的 English Committee Chairs 申請表</li>
+            </ul>
+            <h3>準備資料</h3>
+            <ul>
+              <li>證書姓名：請填寫你的中文全名</li>
+              <li>你參加過的模聯會議清單，以及每場擔任的角色</li>
+              <li>兩篇短文：擔任主席時可能遇到的困難（200–300 字），以及二十一世紀外交的成效（400–500 字）</li>
+              <li>通過初審的申請者，會在截止後收到面試通知信</li>
+            </ul>
+            <h3>主席待遇</h3>
+            <ul>
+              <li>主席費 NT$5,500–8,000</li>
+              <li>免費住宿與交通</li>
+              <li>兩天會議期間免費供餐，並可參加交流晚宴</li>
+            </ul>
+            <button class="btn btn-solid apply" type="button" data-form="chair-zh" aria-haspopup="dialog">申請中文委員會主席</button>
           </div>
         </article>
 
         <!-- ===== DELEGATES ===== -->
         <article class="role spot" id="delegates" data-opens="2026-12-21T00:00:00+08:00" data-deadline="">
-          <span class="big-num" aria-hidden="true">II</span>
+          <span class="big-num" aria-hidden="true">III</span>
           <div>
             <span class="status">Applications open</span>
             <h2>Delegates</h2>
@@ -117,16 +159,15 @@
         </article>
 
         <!-- ===== STAFF ===== -->
-        <article class="role spot" id="staff" data-opens="2027-01-01T00:00:00+08:00" data-deadline="2027-03-01T23:59:00+08:00">
-          <span class="big-num" aria-hidden="true">III</span>
+        <article class="role spot" id="staff" data-deadline="">
+          <span class="big-num" aria-hidden="true">IV</span>
           <div>
             <span class="status">Applications open</span>
             <h2>Staff</h2>
             <p class="muted">Keep the conference running from the inside, as a photographer who captures both days or as a pager who carries notes between delegates during sessions. Every staff member earns volunteer service hours.</p>
-            <p class="deadline">Registration opens: <strong>December 21, 2026</strong></p>
             <p class="deadline">Deadline: <strong>To be announced</strong></p>
             <p class="deadline phase-label"></p>
-            <div class="countdown" data-countdown="2026-12-21T00:00:00+08:00"></div>
+            <div class="countdown" data-countdown=""></div>
           </div>
           <div>
             <h3>Who can apply</h3>
@@ -159,7 +200,7 @@
   </div>
   <template id="form-chair">
     <p class="m-kicker">Application</p>
-    <h2 class="m-name">Chair</h2>
+    <h2 class="m-name">English Committee Chair</h2>
     <form class="apply-form" novalidate>
       <input type="hidden" name="role" value="chair">
       <input type="hidden" name="_fields" value="Full name|Certificate name (passport name)|Email|Phone|School|Grade|Conferences attended|MUN conference experience|Why you want to chair|What might make chairing difficult for you, and how would you work on it?|To what extent has diplomacy succeeded in the 21st century? Support your view with at least one example.|Résumé link">
@@ -188,6 +229,41 @@
       <h2>Application received</h2>
       <p>Thanks, <span data-name></span>. We'll contact you at <strong data-email></strong> after the deadline.</p>
       <div class="m-actions"><button class="btn btn-ghost" type="button" data-close>Close</button></div>
+    </div>
+  </template>
+  <template id="form-chair-zh">
+    <div lang="zh-Hant">
+    <p class="m-kicker">申請表</p>
+    <h2 class="m-name">中文委員會主席</h2>
+    <form class="apply-form" data-lang="zh" novalidate>
+      <input type="hidden" name="role" value="chair-zh">
+      <input type="hidden" name="_fields" value="姓名|證書姓名（中文）|電子郵件|手機|學校|年級|參加過的會議場數|模聯會議經歷|為什麼想擔任主席？|擔任主席時，你可能會遇到什麼困難？你會如何克服？|二十一世紀的外交在多大程度上算是成功？請至少舉一個例子支持你的觀點。|履歷連結">
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="fields">
+        <div class="field"><label for="chairzh-f0">姓名</label><input id="chairzh-f0" type="text" name="姓名" autocomplete="name" required></div>
+        <div class="field"><label for="chairzh-f1">證書姓名（中文）</label><input id="chairzh-f1" type="text" name="證書姓名（中文）" aria-describedby="chairzh-f1-hint" required><small id="chairzh-f1-hint">請填寫你的中文全名，證書會印上這個姓名。</small></div>
+        <div class="field"><label for="chairzh-f2">電子郵件</label><input id="chairzh-f2" type="email" name="電子郵件" autocomplete="email" required></div>
+        <div class="field"><label for="chairzh-f3">手機</label><input id="chairzh-f3" type="tel" name="手機" autocomplete="tel" required></div>
+        <div class="field"><label for="chairzh-f4">學校</label><input id="chairzh-f4" type="text" name="學校" autocomplete="organization" required></div>
+        <div class="field"><label for="chairzh-f5">年級</label><select id="chairzh-f5" name="年級" required><option value="">請選擇…</option><option>國一</option><option>國二</option><option>國三</option><option>高一</option><option>高二</option><option>高三</option></select></div>
+        <div class="field"><label for="chairzh-f6">參加過的會議場數</label><input id="chairzh-f6" type="number" name="參加過的會議場數" min="0" max="200" inputmode="numeric" required aria-describedby="chairzh-f6-hint"><small id="chairzh-f6-hint">參加過的模聯會議總場數</small></div>
+        <div class="field wide"><label for="chairzh-f7">模聯會議經歷</label><textarea id="chairzh-f7" name="模聯會議經歷" rows="5" maxlength="4000" required aria-describedby="chairzh-f7-hint"></textarea><small id="chairzh-f7-hint">請列出每場會議的名稱、你的角色（代表、主席或工作人員），以及得獎紀錄。</small></div>
+        <div class="field wide"><label for="chairzh-f8">為什麼想擔任主席？</label><textarea id="chairzh-f8" name="為什麼想擔任主席？" rows="5" maxlength="4000" required></textarea></div>
+        <div class="field wide"><label for="chairzh-f9">擔任主席時，你可能會遇到什麼困難？你會如何克服？</label><textarea id="chairzh-f9" name="擔任主席時，你可能會遇到什麼困難？你會如何克服？" rows="5" maxlength="4000" data-count="chars" data-min-words="200" data-max-words="300" required aria-describedby="chairzh-f9-hint"></textarea><small id="chairzh-f9-hint" class="wc" aria-live="polite">已寫 0 字 · 建議 200–300 字</small></div>
+        <div class="field wide"><label for="chairzh-f10">二十一世紀的外交在多大程度上算是成功？請至少舉一個例子支持你的觀點。</label><textarea id="chairzh-f10" name="二十一世紀的外交在多大程度上算是成功？請至少舉一個例子支持你的觀點。" rows="7" maxlength="4000" data-count="chars" data-min-words="400" data-max-words="500" required aria-describedby="chairzh-f10-hint"></textarea><small id="chairzh-f10-hint" class="wc" aria-live="polite">已寫 0 字 · 建議 400–500 字</small></div>
+        <div class="field"><label for="chairzh-f11">履歷連結 <span class="opt">（選填）</span></label><input id="chairzh-f11" type="url" name="履歷連結" aria-describedby="chairzh-f11-hint"><small id="chairzh-f11-hint">Google 雲端硬碟或 PDF 連結，請將權限設為「知道連結的任何人」</small></div>
+      </div>
+      <label class="consent"><input type="checkbox" name="consent" required> 我確認以上資料正確，並同意 CMMUN 以這些聯絡方式與我聯繫。</label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="m-actions"><button class="btn btn-solid" type="submit">送出申請</button></div>
+      <p class="save-note">送出之前，你填寫的內容會自動保存在這台裝置上。</p>
+    </form>
+    <div class="form-done" hidden>
+      <svg class="check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+      <h2>已收到你的申請</h2>
+      <p>謝謝你，<span data-name></span>。截止後，我們會寄信到 <strong data-email></strong> 與你聯繫。</p>
+      <div class="m-actions"><button class="btn btn-ghost" type="button" data-close>關閉</button></div>
+    </div>
     </div>
   </template>
   <template id="form-delegate">
@@ -283,6 +359,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="main.js?v=16"></script>
+  <script src="main.js?v=17"></script>
 </body>
 </html>
