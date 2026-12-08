@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=17">
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.gsap){var c=document.querySelector(".curtain");if(c){c.style.transition="transform .8s";c.style.transform="translateY(-101%)";}}},2500);</script>
 
 </head>
@@ -128,19 +128,20 @@
       <div class="wrap">
         <h2 data-reveal>Meet the team</h2>
         <p class="lead">The people behind The Change Makers and CMMUN I.</p>
-        <!-- EDIT: to add a photo, replace the letter inside .portrait with <img src="photos/firstname.jpg" alt="">
+        <!-- PHOTOS: each card already looks for photos/<name>.jpg (harrison, cindy, jungdau, nita, jerome, raymond, phil, ray, colin, allison).
+             Upload a square .jpg with that exact lowercase name into the photos folder and it appears; if the file is missing, the letter shows instead.
              (upload the photos into a folder named photos). Fill in any [bracketed] position. -->
         <div class="team">
-          <div class="member"><div class="portrait">H</div><h3>Harrison Chang</h3><p class="position">Secretary-General</p></div>
-          <div class="member"><div class="portrait">C</div><h3>Cindy Chen</h3><p class="position">Secretary-General</p></div>
-          <div class="member"><div class="portrait">J</div><h3>Jung-Dau Suei</h3><p class="position">Deputy Secretary-General of Committees</p></div>
-          <div class="member"><div class="portrait"><img src="photos/nita.jpg?v=2" alt="Nita Huang" width="640" height="640" loading="lazy"></div><h3>Nita Huang</h3><p class="position">Deputy Secretary-General of Arts and PR</p></div>
-          <div class="member"><div class="portrait">J</div><h3>Jerome Chen</h3><p class="position">Deputy Secretary-General of Academics</p></div>
-          <div class="member"><div class="portrait">R</div><h3>Raymond Chen</h3><p class="position">Deputy Secretary-General of Logistics</p></div>
-          <div class="member"><div class="portrait">P</div><h3>Phil Chen</h3><p class="position">Deputy Secretary-General of Logistics</p></div>
-          <div class="member"><div class="portrait">R</div><h3>Ray Chang</h3><p class="position">Deputy Secretary-General of Finance</p></div>
-          <div class="member"><div class="portrait">C</div><h3>Colin Ng</h3><p class="position">Deputy Secretary-General of Committees</p></div>
-          <div class="member"><div class="portrait">A</div><h3>Allison Lee</h3><p class="position">Deputy Secretary-General of Committees</p></div>
+          <div class="member"><div class="portrait">H<img src="photos/harrison.jpg" alt="Harrison Chang" width="640" height="640" loading="lazy" onerror="this.remove()"></div><h3>Harrison Chang</h3><p class="position">Secretary-General</p></div>
+          <div class="member"><div class="portrait">C<img src="photos/cindy.jpg" alt="Cindy Chen" width="640" height="640" loading="lazy" onerror="this.remove()"></div><h3>Cindy Chen</h3><p class="position">Secretary-General</p></div>
+          <div class="member"><div class="portrait">J<img src="photos/jungdau.jpg" alt="Jung-Dau Suei" width="640" height="640" loading="lazy" onerror="this.remove()"></div><h3>Jung-Dau Suei</h3><p class="position">Deputy Secretary-General of Committees</p></div>
+          <div class="member"><div class="portrait">N<img src="photos/nita.jpg" alt="Nita Huang" width="640" height="640" loading="lazy" onerror="this.remove()"></div><h3>Nita Huang</h3><p class="position">Deputy Secretary-General of Arts and PR</p></div>
+          <div class="member"><div class="portrait">J<img src="photos/jerome.jpg" alt="Jerome Chen" width="640" height="640" loading="lazy" onerror="this.remove()"></div><h3>Jerome Chen</h3><p class="position">Deputy Secretary-General of Academics</p></div>
+          <div class="member"><div class="portrait">R<img src="photos/raymond.jpg" alt="Raymond Chen" width="640" height="640" loading="lazy" onerror="this.remove()"></div><h3>Raymond Chen</h3><p class="position">Deputy Secretary-General of Logistics</p></div>
+          <div class="member"><div class="portrait">P<img src="photos/phil.jpg" alt="Phil Chen" width="640" height="640" loading="lazy" onerror="this.remove()"></div><h3>Phil Chen</h3><p class="position">Deputy Secretary-General of Logistics</p></div>
+          <div class="member"><div class="portrait">R<img src="photos/ray.jpg" alt="Ray Chang" width="640" height="640" loading="lazy" onerror="this.remove()"></div><h3>Ray Chang</h3><p class="position">Deputy Secretary-General of Finance</p></div>
+          <div class="member"><div class="portrait">C<img src="photos/colin.jpg" alt="Colin Ng" width="640" height="640" loading="lazy" onerror="this.remove()"></div><h3>Colin Ng</h3><p class="position">Deputy Secretary-General of Committees</p></div>
+          <div class="member"><div class="portrait">A<img src="photos/allison.jpg" alt="Allison Lee" width="640" height="640" loading="lazy" onerror="this.remove()"></div><h3>Allison Lee</h3><p class="position">Deputy Secretary-General of Committees</p></div>
         </div>
       </div>
     </section>
