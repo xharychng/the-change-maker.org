@@ -258,17 +258,34 @@
     });
   });
 
-  /* ---------- Spotlight + tilt cards ---------- */
-  document.querySelectorAll(".spot").forEach((card) => {
-    const max = card.classList.contains("committee") ? 7 : 3;
+  /* ---------- Spotlight + tilt cards ----------
+     MAX_TILT is the largest angle (in degrees) any card can ever turn. Tilt pauses while the page scrolls,
+     so a fast scroll can't push a card past it. */
+  const MAX_TILT = 6;
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const spots = document.querySelectorAll(".spot");
+  const untilt = (card) => G.to(card, { rotateX: 0, rotateY: 0, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+  let scrolling = false, scrollTimer;
+  const onScrollTilt = () => {
+    if (!scrolling) spots.forEach(untilt);         // flatten every card as soon as scrolling starts
+    scrolling = true;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => (scrolling = false), 180);
+  };
+  if (lenis) lenis.on("scroll", onScrollTilt); else window.addEventListener("scroll", onScrollTilt, { passive: true });
+  spots.forEach((card) => {
+    const max = Math.min(card.classList.contains("committee") ? 6 : 3, MAX_TILT);
     card.addEventListener("mousemove", (e) => {
       const r = card.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
       card.style.setProperty("--mx", x + "px");
       card.style.setProperty("--my", y + "px");
-      if (motion && fine) G.to(card, { rotateY: (x / r.width - 0.5) * max * 2, rotateX: -(y / r.height - 0.5) * max * 2, transformPerspective: 1000, duration: 0.6, ease: "power3.out" });
+      if (!motion || !fine || scrolling) return;
+      const nx = clamp(x / r.width, 0, 1) - 0.5, ny = clamp(y / r.height, 0, 1) - 0.5;   // stay inside the card
+      G.to(card, { rotateY: clamp(nx * max * 2, -max, max), rotateX: clamp(-ny * max * 2, -max, max),
+        transformPerspective: 1000, duration: 0.6, ease: "power3.out", overwrite: "auto" });
     });
-    card.addEventListener("mouseleave", () => { if (motion) G.to(card, { rotateX: 0, rotateY: 0, duration: 1, ease: "elastic.out(1,0.5)" }); });
+    card.addEventListener("mouseleave", () => { if (motion) untilt(card); });
   });
 
   /* ---------- Magnetic buttons ---------- */
