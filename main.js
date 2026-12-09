@@ -261,10 +261,10 @@
   /* ---------- Spotlight + tilt cards ----------
      MAX_TILT is the largest angle (in degrees) any card can ever turn, however fast you scroll or move the mouse.
      TILT_SPEED is how long a card takes to follow the mouse, in seconds (0 = snaps instantly). */
-  const MAX_TILT = 6, TILT_SPEED = 0.08;
+  const MAX_TILT = 12, TILT_SPEED = 0.08;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   document.querySelectorAll(".spot").forEach((card) => {
-    const max = Math.min(card.classList.contains("committee") ? 6 : 3, MAX_TILT);
+    const max = Math.min(card.classList.contains("committee") ? 12 : 7, MAX_TILT);
     const tiltable = motion && fine;
     if (tiltable) G.set(card, { transformPerspective: 1000 });
     const toX = tiltable ? G.quickTo(card, "rotationX", { duration: TILT_SPEED, ease: "power1.out" }) : null;
