@@ -259,33 +259,27 @@
   });
 
   /* ---------- Spotlight + tilt cards ----------
-     MAX_TILT is the largest angle (in degrees) any card can ever turn. Tilt pauses while the page scrolls,
-     so a fast scroll can't push a card past it. */
-  const MAX_TILT = 6;
+     MAX_TILT is the largest angle (in degrees) any card can ever turn, however fast you scroll or move the mouse.
+     TILT_SPEED is how long a card takes to follow the mouse, in seconds (0 = snaps instantly). */
+  const MAX_TILT = 6, TILT_SPEED = 0.08;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-  const spots = document.querySelectorAll(".spot");
-  const untilt = (card) => G.to(card, { rotateX: 0, rotateY: 0, duration: 0.6, ease: "power3.out", overwrite: "auto" });
-  let scrolling = false, scrollTimer;
-  const onScrollTilt = () => {
-    if (!scrolling) spots.forEach(untilt);         // flatten every card as soon as scrolling starts
-    scrolling = true;
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => (scrolling = false), 180);
-  };
-  if (lenis) lenis.on("scroll", onScrollTilt); else window.addEventListener("scroll", onScrollTilt, { passive: true });
-  spots.forEach((card) => {
+  document.querySelectorAll(".spot").forEach((card) => {
     const max = Math.min(card.classList.contains("committee") ? 6 : 3, MAX_TILT);
+    const tiltable = motion && fine;
+    if (tiltable) G.set(card, { transformPerspective: 1000 });
+    const toX = tiltable ? G.quickTo(card, "rotationX", { duration: TILT_SPEED, ease: "power1.out" }) : null;
+    const toY = tiltable ? G.quickTo(card, "rotationY", { duration: TILT_SPEED, ease: "power1.out" }) : null;
     card.addEventListener("mousemove", (e) => {
       const r = card.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
       card.style.setProperty("--mx", x + "px");
       card.style.setProperty("--my", y + "px");
-      if (!motion || !fine || scrolling) return;
-      const nx = clamp(x / r.width, 0, 1) - 0.5, ny = clamp(y / r.height, 0, 1) - 0.5;   // stay inside the card
-      G.to(card, { rotateY: clamp(nx * max * 2, -max, max), rotateX: clamp(-ny * max * 2, -max, max),
-        transformPerspective: 1000, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+      if (!tiltable) return;
+      const nx = clamp(x / r.width, 0, 1) - 0.5, ny = clamp(y / r.height, 0, 1) - 0.5;   // never outside the card
+      toY(clamp(nx * max * 2, -max, max));
+      toX(clamp(-ny * max * 2, -max, max));
     });
-    card.addEventListener("mouseleave", () => { if (motion) untilt(card); });
+    card.addEventListener("mouseleave", () => { if (tiltable) { toX(0); toY(0); } });
   });
 
   /* ---------- Magnetic buttons ---------- */
