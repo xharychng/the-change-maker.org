@@ -523,6 +523,21 @@
       // Restore and keep a draft on this device
       const draft = store.get(key);
       if (draft) Object.entries(draft).forEach(([n, v]) => { const el = form.elements[n]; if (el && el.type !== "hidden" && el.type !== "checkbox") el.value = v; });
+
+      // "Other" grade: show a text box, and send what they type as the Grade value
+      form.querySelectorAll("[data-other-for]").forEach((inp) => {
+        const sel = form.querySelector("#" + inp.dataset.otherFor), opt = sel.querySelector("[data-other]");
+        const wrap = inp.closest(".other-field");
+        const sync = () => {
+          const on = opt.selected;
+          wrap.hidden = !on; inp.required = on;
+          opt.value = on && inp.value.trim() ? inp.value.trim() : "Other";
+        };
+        if (!sel.value && inp.value.trim()) opt.selected = true;   // restoring a saved draft
+        sel.addEventListener("change", () => { sync(); if (opt.selected) inp.focus(); });
+        inp.addEventListener("input", sync);
+        sync();
+      });
       form.addEventListener("input", () => {
         const d = {}; [...form.elements].forEach((el) => { if (el.name && el.type !== "hidden" && el.type !== "checkbox" && el.name !== "website") d[el.name] = el.value; });
         store.set(key, d);

@@ -372,3 +372,5 @@ html.modal-open{overflow:hidden}
 /* Chinese text: fall back to good Traditional Chinese fonts (Bodoni/Manrope have no CJK glyphs) */
 :lang(zh){font-family:"Manrope","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
 :lang(zh) h2,:lang(zh) .m-name{font-family:var(--serif),"Noto Serif TC","Songti TC","PMingLiU",serif}
+
+.field[hidden]{display:none}

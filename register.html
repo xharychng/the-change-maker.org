@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.gsap){var c=document.querySelector(".curtain");if(c){c.style.transition="transform .8s";c.style.transform="translateY(-101%)";}}},2500);</script>
 
 </head>
@@ -211,7 +211,8 @@
         <div class="field"><label for="chair-f2">Email</label><input id="chair-f2" type="email" name="Email" autocomplete="email" required></div>
         <div class="field"><label for="chair-f3">Phone</label><input id="chair-f3" type="tel" name="Phone" autocomplete="tel" required></div>
         <div class="field"><label for="chair-f4">School</label><input id="chair-f4" type="text" name="School" autocomplete="organization" required></div>
-        <div class="field"><label for="chair-f5">Grade</label><select id="chair-f5" name="Grade" required><option value="">Choose…</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
+        <div class="field"><label for="chair-f5">Grade</label><select id="chair-f5" name="Grade" required><option value="">Choose…</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option value="Other" data-other>Other (type your grade)</option></select></div>
+        <div class="field other-field" hidden><label for="chair-f5o">Your grade</label><input id="chair-f5o" type="text" name="_grade_other" maxlength="40" placeholder="e.g. Grade 6, University year 1" data-other-for="chair-f5"></div>
         <div class="field"><label for="chair-f6">Conferences attended</label><input id="chair-f6" type="number" name="Conferences attended" min="0" max="200" inputmode="numeric" required aria-describedby="chair-f6-hint"><small id="chair-f6-hint">Total number of MUN conferences</small></div>
         <div class="field wide"><label for="chair-f7">MUN conference experience</label><textarea id="chair-f7" name="MUN conference experience" rows="5" maxlength="4000" required aria-describedby="chair-f7-hint"></textarea><small id="chair-f7-hint">List each conference, your role (delegate, chair or staff) and any awards.</small></div>
         <div class="field wide"><label for="chair-f8">Why you want to chair</label><textarea id="chair-f8" name="Why you want to chair" rows="5" maxlength="4000" required></textarea></div>
@@ -245,7 +246,8 @@
         <div class="field"><label for="chairzh-f2">電子郵件</label><input id="chairzh-f2" type="email" name="電子郵件" autocomplete="email" required></div>
         <div class="field"><label for="chairzh-f3">手機</label><input id="chairzh-f3" type="tel" name="手機" autocomplete="tel" required></div>
         <div class="field"><label for="chairzh-f4">學校</label><input id="chairzh-f4" type="text" name="學校" autocomplete="organization" required></div>
-        <div class="field"><label for="chairzh-f5">年級</label><select id="chairzh-f5" name="年級" required><option value="">請選擇…</option><option>國一</option><option>國二</option><option>國三</option><option>高一</option><option>高二</option><option>高三</option></select></div>
+        <div class="field"><label for="chairzh-f5">年級</label><select id="chairzh-f5" name="年級" required><option value="">請選擇…</option><option>國一</option><option>國二</option><option>國三</option><option>高一</option><option>高二</option><option>高三</option><option value="Other" data-other>其他（請自行填寫）</option></select></div>
+        <div class="field other-field" hidden><label for="chairzh-f5o">請填寫你的年級</label><input id="chairzh-f5o" type="text" name="_grade_other" maxlength="40" placeholder="例如：小六、大一" data-other-for="chairzh-f5"></div>
         <div class="field"><label for="chairzh-f6">參加過的會議場數</label><input id="chairzh-f6" type="number" name="參加過的會議場數" min="0" max="200" inputmode="numeric" required aria-describedby="chairzh-f6-hint"><small id="chairzh-f6-hint">參加過的模聯會議總場數</small></div>
         <div class="field wide"><label for="chairzh-f7">模聯會議經歷</label><textarea id="chairzh-f7" name="模聯會議經歷" rows="5" maxlength="4000" required aria-describedby="chairzh-f7-hint"></textarea><small id="chairzh-f7-hint">請列出每場會議的名稱、你的角色（代表、主席或工作人員），以及得獎紀錄。</small></div>
         <div class="field wide"><label for="chairzh-f8">為什麼想擔任主席？</label><textarea id="chairzh-f8" name="為什麼想擔任主席？" rows="5" maxlength="4000" required></textarea></div>
@@ -278,7 +280,8 @@
         <div class="field"><label for="delegate-f1">Email</label><input id="delegate-f1" type="email" name="Email" autocomplete="email" required></div>
         <div class="field"><label for="delegate-f2">Phone <span class="opt">(optional)</span></label><input id="delegate-f2" type="tel" name="Phone" autocomplete="tel"></div>
         <div class="field"><label for="delegate-f3">School</label><input id="delegate-f3" type="text" name="School" autocomplete="organization" required></div>
-        <div class="field"><label for="delegate-f4">Grade</label><select id="delegate-f4" name="Grade" required><option value="">Choose…</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
+        <div class="field"><label for="delegate-f4">Grade</label><select id="delegate-f4" name="Grade" required><option value="">Choose…</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option value="Other" data-other>Other (type your grade)</option></select></div>
+        <div class="field other-field" hidden><label for="delegate-f4o">Your grade</label><input id="delegate-f4o" type="text" name="_grade_other" maxlength="40" placeholder="e.g. Grade 6, University year 1" data-other-for="delegate-f4"></div>
         <div class="field"><label for="delegate-f5">MUN experience</label><select id="delegate-f5" name="MUN experience" required><option value="">Choose…</option><option>First conference</option><option>1–3 conferences</option><option>4–7 conferences</option><option>8 or more</option></select></div>
         <div class="field"><label for="delegate-f6">Committee choice 1</label><select id="delegate-f6" name="Committee choice 1" required><option value="">Choose…</option><option>Chinese committee</option><option>English committee (beginner)</option><option>English committee (advanced)</option></select></div>
         <div class="field"><label for="delegate-f7">Committee choice 2</label><select id="delegate-f7" name="Committee choice 2" required><option value="">Choose…</option><option>Chinese committee</option><option>English committee (beginner)</option><option>English committee (advanced)</option></select></div>
@@ -313,7 +316,8 @@
         <div class="field"><label for="staff-f2">Email</label><input id="staff-f2" type="email" name="Email" autocomplete="email" required></div>
         <div class="field"><label for="staff-f3">Phone</label><input id="staff-f3" type="tel" name="Phone" autocomplete="tel" required></div>
         <div class="field"><label for="staff-f4">School</label><input id="staff-f4" type="text" name="School" autocomplete="organization" required></div>
-        <div class="field"><label for="staff-f5">Grade</label><select id="staff-f5" name="Grade" required><option value="">Choose…</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
+        <div class="field"><label for="staff-f5">Grade</label><select id="staff-f5" name="Grade" required><option value="">Choose…</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option value="Other" data-other>Other (type your grade)</option></select></div>
+        <div class="field other-field" hidden><label for="staff-f5o">Your grade</label><input id="staff-f5o" type="text" name="_grade_other" maxlength="40" placeholder="e.g. Grade 6, University year 1" data-other-for="staff-f5"></div>
         <div class="field"><label for="staff-f6">Role</label><select id="staff-f6" name="Role" required aria-describedby="staff-f6-hint"><option value="">Choose…</option><option>Photographer</option><option>Pager</option><option>Either is fine</option></select><small id="staff-f6-hint">Photographers capture the conference; pagers carry notes between delegates during sessions.</small></div>
         <div class="field"><label for="staff-f7">Availability</label><select id="staff-f7" name="Availability" required><option value="">Choose…</option><option>Both days (March 6–7)</option><option>Day 1 only (March 6)</option><option>Day 2 only (March 7)</option></select></div>
         <div class="field wide"><label for="staff-f8">Relevant experience <span class="opt">(optional)</span></label><textarea id="staff-f8" name="Relevant experience" rows="5" maxlength="4000" aria-describedby="staff-f8-hint"></textarea><small id="staff-f8-hint">Photography, MUN or event volunteering. “None yet” is fine.</small></div>
@@ -359,6 +363,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="main.js?v=17"></script>
+  <script src="main.js?v=18"></script>
 </body>
 </html>
