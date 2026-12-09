@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.gsap){var c=document.querySelector(".curtain");if(c){c.style.transition="transform .8s";c.style.transform="translateY(-101%)";}}},2500);</script>
 
 </head>
@@ -69,100 +69,80 @@
     <section class="light" id="committees" style="padding-top:0">
       <div class="wrap">
         <h2 data-reveal>Committees</h2>
-        <p class="lead">Four committees: one in Mandarin Chinese and three in English, split into beginner and advanced levels. Committee names and topics are announced in January. Select a committee for details.</p>
-        <!-- EDIT: copy a .committee block per committee -->
+        <p class="lead">Four committees: one in Mandarin Chinese and three in English, split into beginner and advanced levels. Committee names and topics are announced in January.</p>
+        <!-- EDIT: copy a .committee block per committee. Everything shows on the card itself (no pop-up), so phone users see it all. -->
         <div class="committees">
-          <article class="committee spot" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Chinese committee: more details">
-            <div class="abbr">中文</div><h3>Chinese committee</h3><p>Topic announced in January</p>
-            <span class="more-hint" aria-hidden="true">View details +</span>
-            <!-- EDIT: pop-up details for this committee -->
-            <template class="committee-details">
-              <div class="m-abbr">中文</div>
-              <h2 class="m-name">Chinese committee</h2>
-              <p class="m-topic">Topic announced in January, under this year's theme of information and technology.</p>
-              <dl class="m-facts">
-                <div><dt>Language</dt><dd>Mandarin Chinese</dd></div>
-                <div><dt>Level</dt><dd>Open to all levels</dd></div>
-                <div><dt>Chairs</dt><dd>Four-person chair team, announced in January</dd></div>
-              </dl>
-              <h3>About the committee</h3>
-              <p>The only committee run fully in Mandarin Chinese, from opening speeches to the final vote. It suits delegates who want to argue in their first language, whether it is their first conference or their tenth.</p>
-              <h3>How to prepare</h3>
-              <p>Your chairs send out a background guide and chair report before the conference. Read them, research your country's position on the topic, and submit your position paper by the deadline.</p>
-              <div class="m-actions">
-                <a class="btn btn-solid" href="#" data-guide>Background guide</a>
-                <a class="btn btn-ghost" href="register.html">Apply as a delegate</a>
-              </div>
-            </template>
+          <article class="committee spot">
+            <div class="abbr" lang="zh-Hant">中文</div>
+            <h3>Chinese committee</h3>
+            <p class="c-topic">Topic announced in January, under this year's theme of information and technology.</p>
+            <dl class="c-facts">
+              <div><dt>Language</dt><dd>Mandarin Chinese</dd></div>
+              <div><dt>Level</dt><dd>Open to all levels</dd></div>
+              <div><dt>Chairs</dt><dd>Four-person chair team, announced in January</dd></div>
+            </dl>
+            <h4>About the committee</h4>
+            <p>The only committee run fully in Mandarin Chinese, from opening speeches to the final vote. It suits delegates who want to argue in their first language, whether it is their first conference or their tenth.</p>
+            <h4>How to prepare</h4>
+            <p>Your chairs send out a background guide and chair report before the conference. Read them, research your country's position on the topic, and submit your position paper by the deadline.</p>
+            <div class="c-actions">
+              <a class="btn btn-solid" href="#" data-guide>Background guide</a>
+              <a class="btn btn-ghost" href="register.html">Apply as a delegate</a>
+            </div>
           </article>
-          <article class="committee spot" tabindex="0" role="button" aria-haspopup="dialog" aria-label="English committee: more details">
-            <div class="abbr">EN</div><h3>English committee</h3><p>Topic announced in January</p>
-            <span class="more-hint" aria-hidden="true">View details +</span>
-            <!-- EDIT: pop-up details for this committee -->
-            <template class="committee-details">
-              <div class="m-abbr">EN</div>
-              <h2 class="m-name">English committee</h2>
-              <p class="m-topic">Topic announced in January, under this year's theme of information and technology.</p>
-              <dl class="m-facts">
-                <div><dt>Language</dt><dd>English</dd></div>
-                <div><dt>Level</dt><dd><span class="ph">[Beginner or advanced]</span></dd></div>
-                <div><dt>Chairs</dt><dd>Four-person chair team, announced in January</dd></div>
-              </dl>
-              <h3>About the committee</h3>
-              <p>Debate, caucusing and resolution writing all happen in English. Beginner committees walk first-time delegates through procedure; advanced committees move faster and expect experience.</p>
-              <h3>How to prepare</h3>
-              <p>Your chairs send out a background guide and chair report before the conference. Read them, research your country's position on the topic, and submit your position paper by the deadline.</p>
-              <div class="m-actions">
-                <a class="btn btn-solid" href="#" data-guide>Background guide</a>
-                <a class="btn btn-ghost" href="register.html">Apply as a delegate</a>
-              </div>
-            </template>
+          <article class="committee spot">
+            <div class="abbr">EN</div>
+            <h3>English committee</h3>
+            <p class="c-topic">Topic announced in January, under this year's theme of information and technology.</p>
+            <dl class="c-facts">
+              <div><dt>Language</dt><dd>English</dd></div>
+              <div><dt>Level</dt><dd><span class="ph">[Beginner or advanced]</span></dd></div>
+              <div><dt>Chairs</dt><dd>Four-person chair team, announced in January</dd></div>
+            </dl>
+            <h4>About the committee</h4>
+            <p>Debate, caucusing and resolution writing all happen in English. Beginner committees walk first-time delegates through procedure; advanced committees move faster and expect experience.</p>
+            <h4>How to prepare</h4>
+            <p>Your chairs send out a background guide and chair report before the conference. Read them, research your country's position on the topic, and submit your position paper by the deadline.</p>
+            <div class="c-actions">
+              <a class="btn btn-solid" href="#" data-guide>Background guide</a>
+              <a class="btn btn-ghost" href="register.html">Apply as a delegate</a>
+            </div>
           </article>
-          <article class="committee spot" tabindex="0" role="button" aria-haspopup="dialog" aria-label="English committee: more details">
-            <div class="abbr">EN</div><h3>English committee</h3><p>Topic announced in January</p>
-            <span class="more-hint" aria-hidden="true">View details +</span>
-            <!-- EDIT: pop-up details for this committee -->
-            <template class="committee-details">
-              <div class="m-abbr">EN</div>
-              <h2 class="m-name">English committee</h2>
-              <p class="m-topic">Topic announced in January, under this year's theme of information and technology.</p>
-              <dl class="m-facts">
-                <div><dt>Language</dt><dd>English</dd></div>
-                <div><dt>Level</dt><dd><span class="ph">[Beginner or advanced]</span></dd></div>
-                <div><dt>Chairs</dt><dd>Four-person chair team, announced in January</dd></div>
-              </dl>
-              <h3>About the committee</h3>
-              <p>Debate, caucusing and resolution writing all happen in English. Beginner committees walk first-time delegates through procedure; advanced committees move faster and expect experience.</p>
-              <h3>How to prepare</h3>
-              <p>Your chairs send out a background guide and chair report before the conference. Read them, research your country's position on the topic, and submit your position paper by the deadline.</p>
-              <div class="m-actions">
-                <a class="btn btn-solid" href="#" data-guide>Background guide</a>
-                <a class="btn btn-ghost" href="register.html">Apply as a delegate</a>
-              </div>
-            </template>
+          <article class="committee spot">
+            <div class="abbr">EN</div>
+            <h3>English committee</h3>
+            <p class="c-topic">Topic announced in January, under this year's theme of information and technology.</p>
+            <dl class="c-facts">
+              <div><dt>Language</dt><dd>English</dd></div>
+              <div><dt>Level</dt><dd><span class="ph">[Beginner or advanced]</span></dd></div>
+              <div><dt>Chairs</dt><dd>Four-person chair team, announced in January</dd></div>
+            </dl>
+            <h4>About the committee</h4>
+            <p>Debate, caucusing and resolution writing all happen in English. Beginner committees walk first-time delegates through procedure; advanced committees move faster and expect experience.</p>
+            <h4>How to prepare</h4>
+            <p>Your chairs send out a background guide and chair report before the conference. Read them, research your country's position on the topic, and submit your position paper by the deadline.</p>
+            <div class="c-actions">
+              <a class="btn btn-solid" href="#" data-guide>Background guide</a>
+              <a class="btn btn-ghost" href="register.html">Apply as a delegate</a>
+            </div>
           </article>
-          <article class="committee spot" tabindex="0" role="button" aria-haspopup="dialog" aria-label="English committee: more details">
-            <div class="abbr">EN</div><h3>English committee</h3><p>Topic announced in January</p>
-            <span class="more-hint" aria-hidden="true">View details +</span>
-            <!-- EDIT: pop-up details for this committee -->
-            <template class="committee-details">
-              <div class="m-abbr">EN</div>
-              <h2 class="m-name">English committee</h2>
-              <p class="m-topic">Topic announced in January, under this year's theme of information and technology.</p>
-              <dl class="m-facts">
-                <div><dt>Language</dt><dd>English</dd></div>
-                <div><dt>Level</dt><dd><span class="ph">[Beginner or advanced]</span></dd></div>
-                <div><dt>Chairs</dt><dd>Four-person chair team, announced in January</dd></div>
-              </dl>
-              <h3>About the committee</h3>
-              <p>Debate, caucusing and resolution writing all happen in English. Beginner committees walk first-time delegates through procedure; advanced committees move faster and expect experience.</p>
-              <h3>How to prepare</h3>
-              <p>Your chairs send out a background guide and chair report before the conference. Read them, research your country's position on the topic, and submit your position paper by the deadline.</p>
-              <div class="m-actions">
-                <a class="btn btn-solid" href="#" data-guide>Background guide</a>
-                <a class="btn btn-ghost" href="register.html">Apply as a delegate</a>
-              </div>
-            </template>
+          <article class="committee spot">
+            <div class="abbr">EN</div>
+            <h3>English committee</h3>
+            <p class="c-topic">Topic announced in January, under this year's theme of information and technology.</p>
+            <dl class="c-facts">
+              <div><dt>Language</dt><dd>English</dd></div>
+              <div><dt>Level</dt><dd><span class="ph">[Beginner or advanced]</span></dd></div>
+              <div><dt>Chairs</dt><dd>Four-person chair team, announced in January</dd></div>
+            </dl>
+            <h4>About the committee</h4>
+            <p>Debate, caucusing and resolution writing all happen in English. Beginner committees walk first-time delegates through procedure; advanced committees move faster and expect experience.</p>
+            <h4>How to prepare</h4>
+            <p>Your chairs send out a background guide and chair report before the conference. Read them, research your country's position on the topic, and submit your position paper by the deadline.</p>
+            <div class="c-actions">
+              <a class="btn btn-solid" href="#" data-guide>Background guide</a>
+              <a class="btn btn-ghost" href="register.html">Apply as a delegate</a>
+            </div>
           </article>
         </div>
       </div>
@@ -276,6 +256,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="main.js?v=22"></script>
+  <script src="main.js?v=23"></script>
 </body>
 </html>

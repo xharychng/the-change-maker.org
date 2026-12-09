@@ -167,8 +167,8 @@ section{padding:clamp(90px,13vw,170px) 0;position:relative}
 .feature .facts strong{color:var(--paper);font-weight:700}
 
 /* Committees — horizontal scroll on desktop */
-.committees{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:48px 28px;margin-top:64px}
-.committee{border:1px solid rgba(15,26,69,.14);border-radius:26px;padding:28px;background:#fff;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;container-type:inline-size}
+.committees{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:32px 28px;margin-top:64px}
+.committee{border:1px solid rgba(15,26,69,.14);border-radius:26px;padding:clamp(24px,3vw,36px);background:#fff;display:flex;flex-direction:column;container-type:inline-size}
 .committee .abbr{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,22cqi,4.4rem);line-height:1;color:var(--ink);letter-spacing:-.03em}
 .committee h3{font-family:var(--sans);font-size:1.05rem;font-weight:700;margin:18px 0 6px}
 .committee p{color:#4A5584}
@@ -240,7 +240,7 @@ footer small{color:var(--mist)}
 @media (max-width:760px){.hero h1{will-change:transform,opacity;font-size:19vw}.hero-sub{font-size:16vw!important}h2{font-size:13vw}}
 
 /* ===== Committee pop-up ===== */
-.committee{cursor:pointer;position:relative}
+.committee{position:relative}
 .committee .more-hint{position:absolute;right:28px;bottom:26px;font-size:.85rem;font-weight:700;color:#8A6A2A;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--ease)}
 .committee:hover .more-hint,.committee:focus-visible .more-hint{opacity:1;transform:none}
 @media (hover:none){.committee .more-hint{opacity:1;transform:none}}
@@ -374,3 +374,19 @@ html.modal-open{overflow:hidden}
 :lang(zh) h2,:lang(zh) .m-name{font-family:var(--serif),"Noto Serif TC","Songti TC","PMingLiU",serif}
 
 .field[hidden]{display:none}
+
+/* Committee details shown on the card (no pop-up, so phones see everything) */
+.committee .abbr{font-size:clamp(2.6rem,16cqi,4.4rem)}
+.committee .c-topic{font-size:1.05rem;color:#4A5584}
+.committee .c-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin:22px 0 4px;padding:16px 0;border-block:1px solid rgba(15,26,69,.12)}
+.committee dt{font-size:.8rem;color:#6A7398;margin-bottom:3px}
+.committee dd{font-weight:700;color:var(--ink);font-size:.95rem}
+.committee h4{font-family:var(--sans);font-size:.95rem;font-weight:700;margin:20px 0 6px;color:#8A6A2A}
+.committee p{line-height:1.6}
+.committee .c-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:26px}
+.committee .c-actions .btn{padding:13px 24px;font-size:.95rem}
+.committee .btn-solid::before{background:var(--ink)}
+.committee .btn-solid:hover{color:var(--paper)}
+.committee .btn-ghost{color:var(--ink);border-color:rgba(15,26,69,.35)}
+.committee .btn-ghost::before{background:var(--ink)}
+.committee .btn-ghost:hover{color:var(--paper)}

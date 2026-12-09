@@ -46,7 +46,9 @@
     const href = a.getAttribute("href");
     if (a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (href.startsWith("#")) {
-      const target = document.querySelector(href);
+      if (href === "#") return;                          // placeholder links (e.g. background guide not ready yet)
+      let target = null;
+      try { target = document.querySelector(href); } catch (err) {}
       if (target && lenis) { e.preventDefault(); lenis.scrollTo(target, { offset: -90 }); }
       return;
     }
@@ -218,7 +220,7 @@
   if (motion && ST && document.querySelector(".team")) {
     G.from(".member .portrait", { clipPath: "inset(100% 0% 0% 0% round 200px 200px 18px 18px)", duration: 1.4, ease: "expo.inOut", stagger: 0.1,
       scrollTrigger: { trigger: ".team", start: "top 80%" } });
-    G.from(".member h3, .member p", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.05, delay: 0.5,
+    G.from(".member h3, .member p", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.03, delay: 0.5,
       scrollTrigger: { trigger: ".team", start: "top 80%" } });
   }
 
@@ -226,7 +228,7 @@
   if (motion && ST && document.querySelector(".committees")) {
     G.from(".committee", { clipPath: "inset(100% 0% 0% 0% round 26px)", duration: 1.4, ease: "expo.inOut", stagger: 0.1,
       scrollTrigger: { trigger: ".committees", start: "top 80%" } });
-    G.from(".committee .abbr, .committee h3, .committee p", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.05, delay: 0.5,
+    G.from(".committee .abbr, .committee h3, .committee p, .committee dl, .committee h4, .committee .c-actions", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.05, delay: 0.5,
       scrollTrigger: { trigger: ".committees", start: "top 80%" } });
   }
 
@@ -331,7 +333,7 @@
     const rx = G.quickTo(ring, "x", { duration: 0.45, ease: "power3" }), ry = G.quickTo(ring, "y", { duration: 0.45, ease: "power3" });
     const dx = G.quickTo(dot, "x", { duration: 0.08 }), dy = G.quickTo(dot, "y", { duration: 0.08 });
     window.addEventListener("mousemove", (e) => { ring.classList.add("on"); dot.classList.add("on"); rx(e.clientX); ry(e.clientY); dx(e.clientX); dy(e.clientY); });
-    document.addEventListener("mouseover", (e) => ring.classList.toggle("hover", !!e.target.closest("a, button, summary, .row, .committee")));
+    document.addEventListener("mouseover", (e) => ring.classList.toggle("hover", !!e.target.closest("a, button, summary, .row")));
   }
 
   /* ---------- Scroll progress bar ---------- */
@@ -489,18 +491,10 @@
       }
     });
 
-    /* Committee cards */
-    document.querySelectorAll(".committee").forEach((card) => {
-      const show = () => {
-        const frag = card.querySelector("template.committee-details").content.cloneNode(true);
-        frag.querySelectorAll("[data-guide]").forEach((g) => g.addEventListener("click", (e) => {
-          if (g.getAttribute("href") === "#") { e.preventDefault(); g.textContent = "Background guide coming soon"; }
-        }));
-        openModal(frag, card);
-      };
-      card.addEventListener("click", show);
-      card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } });
-    });
+    /* Committee cards: details now sit on the card; background guide buttons say "coming soon" until a link is added */
+    document.querySelectorAll(".committee [data-guide]").forEach((g) => g.addEventListener("click", (e) => {
+      if (g.getAttribute("href") === "#") { e.preventDefault(); g.textContent = "Background guide coming soon"; }
+    }));
 
     /* Application forms */
     const store = {
